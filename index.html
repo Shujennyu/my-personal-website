@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="49天減9公斤、脂肪減7公斤、腰圍91公分到77公分。分享我的減脂歷程，帶你從了解身體開始，建立可長期維持的健康節奏。">
+<title>49天減9公斤｜找回健康節奏｜減脂健康計畫</title>
+<style>
+:root{--bg:#faf8f4;--paper:#fff;--ink:#242421;--muted:#68645d;--green:#26352f;--gold:#b58b55;--gold2:#ead8bc;--line:#e9e1d5;--soft:#f2ece3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.8}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+
+/* 頂部固定導覽列 */
+nav{position:fixed;z-index:20;top:0;left:0;right:0;background:#faf8f4f2;backdrop-filter:blur(14px);border-bottom:1px solid #e9e1d599}
+.navin{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:.08em;white-space:nowrap;font-size:15px}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:600;color:#605b54}
+.navlinks a{white-space:nowrap;transition:.2s}
+.navlinks a:hover{color:var(--green)}
+.navcta{padding:8px 16px;border-radius:99px;background:var(--green);color:#fff!important;font-weight:700}
+
+/* 避免點擊錨點後標題被導覽列遮住 */
+section[id]{scroll-margin-top:68px}
+
+.hero{padding:125px 0 85px;background:radial-gradient(circle at 85% 25%,#eee2d0 0,#faf8f4 38%,#faf8f4 100%)}
+.hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(44px,6vw,78px);line-height:1.08;letter-spacing:-.045em;margin:16px 0 22px}h1 em{font-style:normal;color:#8d6a40}.hero p{font-size:19px;color:var(--muted);max-width:610px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 24px;border-radius:999px;font-weight:800;border:1px solid var(--green);transition:.2s}.btn.primary{background:var(--green);color:#fff;box-shadow:0 12px 30px #26352f22}.btn.secondary{background:transparent}.btn:hover{transform:translateY(-2px)}
+.heroimg{position:relative}.heroimg img{width:100%;display:block;border-radius:28px;box-shadow:0 28px 65px #0002}.float{position:absolute;left:-24px;bottom:22px;background:#fffaf0;border:1px solid #e6d5ba;padding:17px 20px;border-radius:18px;box-shadow:0 12px 35px #0002}.float b{font-size:30px;display:block;color:#795b39;line-height:1}
+.trust{background:var(--green);color:#fff}.trustgrid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.trustitem{padding:27px 12px;border-right:1px solid #ffffff22}.trustitem:last-child{border:0}.trustitem b{display:block;color:#e7cfaa;font-size:31px;line-height:1.15}.trustitem span{font-size:13px;color:#d6ddd8}
+section{padding:95px 0}.center{text-align:center}.title{font-size:clamp(32px,4.5vw,52px);line-height:1.2;letter-spacing:-.035em;margin:12px 0 18px}.intro{max-width:720px;margin:0 auto;color:var(--muted);font-size:17px}
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:45px}.painbox{padding:32px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}.painbox h3{margin:0 0 10px;font-size:23px}.painbox p{margin:0;color:var(--muted)}
+.story{background:var(--soft)}.storygrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.storyphoto img{width:100%;border-radius:25px}.storytext p{color:var(--muted);font-size:17px}.quote{margin-top:25px;padding:22px 25px;border-left:4px solid var(--gold);background:#fff9ef;font-size:21px}
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:45px 0 35px}.result{padding:25px 15px;border:1px solid var(--line);background:#fff;border-radius:20px;text-align:center}.result b{display:block;font-size:38px;line-height:1.1;color:#7e603d}.result span{color:var(--muted);font-size:14px}
+.resultnote{background:var(--green);color:#fff;padding:35px;border-radius:25px}.resultnote p{margin:0;color:#d9e0dc}.resultnote strong{color:#e8d2ae}
+.process{background:var(--soft)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:45px}.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}.stepnum{color:var(--gold);font-weight:900;letter-spacing:.12em}.step h3{font-size:23px;margin:8px 0}.step p{color:var(--muted)}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:45px}.fitbox{padding:30px;border-radius:23px}.yes{background:#edf2ee}.no{background:#f3eee8}.fitbox h3{margin-top:0}.fitbox ul{padding-left:20px;color:var(--muted)}
+.faq{max-width:800px;margin:45px auto 0}.faq details{background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:12px;padding:18px 20px}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
+.lead{background:var(--green);color:#fff}.leadgrid{display:grid;grid-template-columns:1fr .9fr;gap:60px;align-items:center}.lead .intro{color:#d8dfda;margin:0}.lead ul{padding-left:20px;color:#d8dfda}.lead li{margin:7px 0}.form{background:#fff;border-radius:25px;padding:30px;color:var(--ink);box-shadow:0 20px 60px #0002}.form h3{margin-top:0;font-size:25px}.form label{display:block;font-size:14px;font-weight:700;margin:14px 0 5px}.form input,.form textarea,.form select{width:100%;padding:12px 13px;border:1px solid #ddd5ca;border-radius:10px;font:inherit;background:#fff}.form textarea{min-height:90px;resize:vertical}.form button{width:100%;border:0;margin-top:18px;padding:14px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer}.small{font-size:12px;color:#817b72;margin-top:12px}
+footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-size:14px}
+.mobilecta{display:none}
+
+@media(max-width:800px){
+ /* 手機版保留上方導覽列，並支援左右滑動選單 */
+ .navin{height:auto;flex-direction:column;align-items:flex-start;padding:10px 0 8px;gap:6px}
+ .navlinks{width:100%;overflow-x:auto;gap:16px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .navlinks::-webkit-scrollbar{display:none}
+ section[id]{scroll-margin-top:84px}
+ .hero{padding:110px 0 60px}
+ .hero-grid,.storygrid,.leadgrid,.pain,.fit{grid-template-columns:1fr;gap:35px}
+ .heroimg{order:-1}.float{left:15px}
+ .trustgrid{grid-template-columns:1fr 1fr}.trustitem:nth-child(2){border-right:0}.trustitem:nth-child(1),.trustitem:nth-child(2){border-bottom:1px solid #ffffff22}
+ .results{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
+ .mobilecta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:10px 12px;background:#fffdf9ed;backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+ .mobilecta a{flex:1;text-align:center;padding:10px;border-radius:99px;background:var(--green);color:#fff;font-weight:800}
+ .wrap{width:min(100% - 28px,1120px)}section{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- 頂部可點擊分類選單 -->
+<nav>
+  <div class="wrap navin">
+    <a href="#" class="brand">MY HEALTH JOURNEY</a>
+    <div class="navlinks">
+      <a href="#why">為什麼開始</a>
+      <a href="#story">我的故事</a>
+      <a href="#results">真實成果</a>
+      <a href="#plan">健康計畫</a>
+      <a href="#fit">適合對象</a>
+      <a href="#faq">常見問題</a>
+      <a class="navcta" href="#contact">免費諮詢</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+<div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">49 DAYS · REAL STORY</div>
+    <h1>49天<br><em>−9公斤。</em><br>我終於開始認真對待健康。</h1>
+    <p>以前的我，下午茶、雞排珍奶、宵夜樣樣來。腰圍超過90公分，健檢紅字越來越多。直到老婆的改變讓我看見：原來減脂，可以從「現在」開始。</p>
+    <div class="buttons"><a class="btn primary" href="#contact">想了解我的方法 →</a><a class="btn secondary" href="#story">先看完整故事</a></div>
+  </div>
+  <div class="heroimg">
+    <!-- 這裡放你原本第一張圖片的 base64 編碼 -->
+    <img src="images/My01.jpg" alt="49天減脂前後對比">
+    <div class="float"><b>−9 kg</b><span>49天體重變化</span></div>
+  </div>
+</div>
+</header>
+
+<div class="trust">
+  <div class="wrap trustgrid">
+    <div class="trustitem"><b>49天</b><span>真實執行週期</span></div>
+    <div class="trustitem"><b>−9 kg</b><span>體重明顯下降</span></div>
+    <div class="trustitem"><b>−7 kg</b><span>體脂肪實際減少</span></div>
+    <div class="trustitem"><b>91→77 cm</b><span>腰圍縮小14公分</span></div>
+  </div>
+</div>
+
+<!-- 分類 1：為什麼開始 -->
+<section id="why">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">WHY I STARTED</div>
+      <h2 class="title">你是不是也一直覺得，<br>等忙完再開始減肥？</h2>
+      <p class="intro">我們總以為還年輕、還撐得住，卻在不知不覺中把高熱量當成慰勞自己的日常，直到身體用健檢紅字提醒我們。</p>
+    </div>
+    <div class="pain">
+      <div class="painbox">
+        <h3>以前的飲食習慣</h3>
+        <p>下午茶點心、雞排珍奶、晚餐後再加宵夜。不是不知道不健康，而是總覺得少吃一餐太委屈自己。</p>
+      </div>
+      <div class="painbox">
+        <h3>越來越多的身體警訊</h3>
+        <p>體重一路往上，腰圍突破 90 公分，精神容易疲累，健康檢查報告上的紅字一年比一年多。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類 2：我的故事 -->
+<section id="story" class="story">
+  <div class="wrap storygrid">
+    <div class="storyphoto">
+      <!-- 這裡放你原本第二張圖片的 base64 編碼 -->
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/..." alt="減脂歷程紀錄">
+    </div>
+    <div class="storytext">
+      <div class="eyebrow">MY STORY</div>
+      <h2 class="title">真正讓我下定決心的，<br>是看見身邊最親近的人改變了。</h2>
+      <p>以前我也試過少吃、硬撐，但每次都撐不久就反彈。直到看見老婆透過正確的飲食與生活節奏調整，整個人不僅瘦下來，氣色和精神也完全不同。</p>
+      <p>我才明白，減脂不是靠意志力挨餓，而是先了解自己的身體需要什麼，把每天吃進去的食物調整對了，身體自然會給你回饋。</p>
+      <div class="quote">「不靠極端節食，不吃來路不明的產品，而是學會一套一輩子都帶得走的健康節奏。」</div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類 3：真實成果 -->
+<section id="results">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">REAL RESULTS</div>
+      <h2 class="title">49天的真實紀錄，<br>減掉的是脂肪，留下的是健康。</h2>
+      <p class="intro">數字不會騙人，更重要的是精神變好、衣服穿得下、健檢數值開始往好的方向走。</p>
+    </div>
+    <div class="results">
+      <div class="result"><b>−9.0 kg</b><span>總體重下降</span></div>
+      <div class="result"><b>−7.0 kg</b><span>純體脂肪減少</span></div>
+      <div class="result"><b>−14 cm</b><span>腰圍 91 → 77 cm</span></div>
+      <div class="result"><b>49 天</b><span>無挨餓自然調整</span></div>
+    </div>
+    <div class="resultnote">
+      <p><strong>特別提醒：</strong>每個人的體質、作息與基礎代謝不同，減脂速度也會有所差異。重點不是跟別人比快，而是<strong>減對地方（減脂肪而非肌肉）</strong>，並且能長期維持不復胖。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 分類 4：健康計畫 -->
+<section id="plan" class="process">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2 class="title">簡單三步驟，<br>陪你建立自己的健康節奏</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="stepnum">STEP 01</div>
+        <h3>了解現況與目標</h3>
+        <p>先盤點你目前的飲食習慣、作息與身體數據，找出真正讓你卡關的原因，而不是盲目少吃。</p>
+      </div>
+      <div class="step">
+        <div class="stepnum">STEP 02</div>
+        <h3>客製化飲食調整</h3>
+        <p>外食族、上班族也能輕鬆執行，學會看懂食物組成，吃得飽、吃得營養，同時穩定啟動燃脂。</p>
+      </div>
+      <div class="step">
+        <div class="stepnum">STEP 03</div>
+        <h3>每日陪伴與微調</h3>
+        <p>執行過程中隨時根據身體反應調整方向，陪你度過撞牆期，把健康習慣真正內化成日常。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類 5：適合對象 -->
+<section id="fit">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">WHO IS THIS FOR</div>
+      <h2 class="title">這套方法適合你嗎？</h2>
+    </div>
+    <div class="fit">
+      <div class="fitbox yes">
+        <h3>✅ 非常適合你，如果你：</h3>
+        <ul>
+          <li>試過很多減肥法卻總是反彈復胖</li>
+          <li>工作忙碌、常吃外食，沒時間自己備餐</li>
+          <li>健檢開始出現紅字，想為了家人與自己健康一次</li>
+          <li>希望有人在旁邊提醒、陪跑，不想再一個人摸索</li>
+        </ul>
+      </div>
+      <div class="fitbox no">
+        <h3>❌ 可能不適合你，如果你：</h3>
+        <ul>
+          <li>只想找「三天瘦五公斤」的極端偏方或減肥藥</li>
+          <li>完全不願意調整任何飲食或生活習慣</li>
+          <li>期待不用付出任何行動就能自動變瘦</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類 6：常見問題 -->
+<section id="faq" class="story">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="title">你可能想問的問題</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>1. 過程中需要每天激烈運動嗎？</summary>
+        <p>不需要。減脂的關鍵 70%～80% 在於飲食結構調整，初期只要配合日常活動與適量散步、慢跑即可，循序漸進才不會受傷或放棄。</p>
+      </details>
+      <details>
+        <summary>2. 平常都吃外食，也能執行嗎？</summary>
+        <p>完全可以！超商、自助餐、小吃店都有適合的搭配方式，我會教你怎麼挑選食物，不需要每天自己煮。</p>
+      </details>
+      <details>
+        <summary>3. 瘦下來之後會不會很容易復胖？</summary>
+        <p>因為我們不是靠極端節食把代謝搞壞，而是在過程中讓你學會怎麼吃，結束後你已經知道如何維持，自然不容易復胖。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 分類 7：免費諮詢 -->
+<section id="contact" class="lead">
+  <div class="wrap leadgrid">
+    <div>
+      <div class="eyebrow">FREE CONSULTATION</div>
+      <h2 class="title">如果你也準備好了，<br>我們先從一對一聊聊開始。</h2>
+      <p class="intro">不用有壓力，填寫右方表單，我會根據你的現況與目標，跟你分享我實際走過的經驗與建議方向。</p>
+      <ul>
+        <li>免費 1 對 1 飲食與體態現況分析</li>
+        <li>針對你的作息提供可執行的調整建議</li>
+        <li>無強迫推銷，確認適合再決定是否開始</li>
+      </ul>
+    </div>
+    <form class="form" onsubmit="event.preventDefault();alert('感謝你的填寫！我會盡快與你聯繫。');">
+      <h3>預約免費健康諮詢</h3>
+      <label>你的稱呼</label>
+      <input type="text" placeholder="例如：王先生 / 小美" required>
+      <label>LINE ID 或聯絡電話</label>
+      <input type="text" placeholder="方便聯繫到你的方式" required>
+      <label>目前最想改善的目標</label>
+      <select>
+        <option>想減掉體脂肪、縮小腰圍</option>
+        <option>健檢有紅字，想改善健康數值</option>
+        <option>試過很多方法復胖，想找健康不反彈的方式</option>
+        <option>其他健康體態目標</option>
+      </select>
+      <label>想補充告訴我的事（選填）</label>
+      <textarea placeholder="例如：目前體重、平時作息或飲食困擾..."></textarea>
+      <button type="submit">送出預約，了解我的方法 →</button>
+      <div class="small">你的資料僅用於本次健康諮詢聯繫，絕不外流。</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 MY HEALTH JOURNEY · 49天減脂健康紀錄</div>
+</footer>
+
+<div class="mobilecta"><a href="#contact">立即預約免費諮詢 →</a></div>
+
+</body>
+</html>
