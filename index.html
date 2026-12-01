@@ -477,7 +477,6 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
 <div class="mobilecta"><a href="#contact">立即預約免費諮詢 →</a></div>
 
 <script>
-// 待補：填入你的 Formspree 網址（例如 https://formspree.io/f/xxxxxxx）或 Google Apps Script 網頁應用程式網址
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBvw5KZKHFAcegCmQy3B8qLZDTg5w7SGmsLV2Q_vZiFgRMpqtFZoe5KWMeROkdHqL6Eg/exec";
 const form = document.getElementById("consultForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -497,7 +496,6 @@ form.addEventListener("submit", async function (e) {
     submittedAt: new Date().toLocaleString("zh-TW")
   };
 
-  // 尚未填入表單接收網址時，先顯示預覽／待設定提示，不阻擋畫面測試
   if (!FORM_ENDPOINT || FORM_ENDPOINT.startsWith("YOUR_")) {
     statusBox.style.display = "block";
     statusText.innerHTML =
@@ -511,19 +509,15 @@ form.addEventListener("submit", async function (e) {
   submitBtn.textContent = "傳送中...";
 
   try {
-    const res = await fetch(FORM_ENDPOINT, {
+    // Google Apps Script 搭配 no-cors 時，請求送出後不會回傳可讀的 res.ok，因此不判斷 !res.ok
+    await fetch(FORM_ENDPOINT, {
       method: "POST",
-      mode: "no-cors", 
+      mode: "no-cors",
       headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
+        "Content-Type": "text/plain;charset=utf-8"
       },
       body: JSON.stringify(payload)
     });
-
-    if (!res.ok) {
-      throw new Error("Request failed");
-    }
 
     form.reset();
     statusBox.style.display = "block";
