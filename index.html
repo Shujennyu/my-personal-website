@@ -478,7 +478,7 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
 
 <script>
 // 待補：填入你的 Formspree 網址（例如 https://formspree.io/f/xxxxxxx）或 Google Apps Script 網頁應用程式網址
-const FORM_ENDPOINT = "YOUR_FORM_ENDPOINT";
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBvw5KZKHFAcegCmQy3B8qLZDTg5w7SGmsLV2Q_vZiFgRMpqtFZoe5KWMeROkdHqL6Eg/exec";
 
 const form = document.getElementById("consultForm");
 const submitBtn = document.getElementById("submitBtn");
@@ -514,6 +514,7 @@ form.addEventListener("submit", async function (e) {
   try {
     const res = await fetch(FORM_ENDPOINT, {
       method: "POST",
+      mode: "no-cors", 
       headers: {
         "Content-Type": "application/json",
         "Accept": "application/json"
