@@ -26,19 +26,98 @@ nav{position:fixed;z-index:20;top:0;left:0;right:0;background:#faf8f4f2;backdrop
 section[id]{scroll-margin-top:68px}
 
 .hero{padding:125px 0 85px;background:radial-gradient(circle at 85% 25%,#eee2d0 0,#faf8f4 38%,#faf8f4 100%)}
-.hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center}.eyebrow{font-size:16px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
-h1{font-size:clamp(44px,6vw,78px);line-height:1.08;letter-spacing:-.045em;margin:16px 0 22px}h1 em{font-style:normal;color:#8d6a40}.hero p{font-size:19px;color:var(--muted);max-width:610px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 24px;border-radius:999px;font-weight:800;border:1px solid var(--green);transition:.2s}.btn.primary{background:var(--green);color:#fff;box-shadow:0 12px 30px #26352f22}.btn.secondary{background:transparent}.btn:hover{transform:translateY(-2px)}
-.heroimg{position:relative}.heroimg img{width:80%;display:block;border-radius:28px;box-shadow:0 28px 65px #0002}.float{position:absolute;left:-24px;bottom:22px;background:#fffaf0;border:1px solid #e6d5ba;padding:17px 20px;border-radius:18px;box-shadow:0 12px 35px #0002}.float b{font-size:30px;display:block;color:#6d51ad;line-height:1}
-.trust{background:var(--green);color:#fff}.trustgrid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}.trustitem{padding:27px 12px;border-right:1px solid #ffffff22}.trustitem:last-child{border:0}.trustitem b{display:block;color:#e7cfaa;font-size:31px;line-height:1.15}.trustitem span{font-size:13px;color:#d6ddd8}
-section{padding:95px 0}.center{text-align:center}.title{font-size:clamp(32px,4.5vw,52px);line-height:1.2;letter-spacing:-.035em;margin:12px 0 18px}.intro{max-width:720px;margin:0 auto;color:var(--muted);font-size:17px}
-.pain{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:45px}.painbox{padding:32px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}.painbox h3{margin:0 0 10px;font-size:23px}.painbox p{margin:0;color:var(--muted)}
-.story{background:var(--soft)}.storygrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.storyphoto{position: relative;;background:#fffaf0;border:1px solid #e6d5ba;} img{width:100%;border-radius:25px}.storytext p{color:var(--muted);font-size:17px}.quote{margin-top:25px;padding:22px 25px;border-left:4px solid var(--gold);background:#fff9ef;font-size:21px}
-.results{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:45px 0 35px}.result{padding:25px 15px;border:1px solid var(--line);background:#fff;border-radius:20px;text-align:center}.result b{display:block;font-size:38px;line-height:1.1;color:#7e603d}.result span{color:var(--muted);font-size:14px}
-.resultnote{background:var(--green);color:#fff;padding:35px;border-radius:25px}.resultnote p{margin:0;color:#d9e0dc}.resultnote strong{color:#e8d2ae}
-.process{background:var(--soft)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:45px}.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}.stepnum{color:var(--gold);font-weight:900;letter-spacing:.12em}.step h3{font-size:23px;margin:8px 0}.step p{color:var(--muted)}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:45px}.fitbox{padding:30px;border-radius:23px}.yes{background:#edf2ee}.no{background:#f3eee8}.fitbox h3{margin-top:0}.fitbox ul{padding-left:20px;color:var(--muted)}
-.faq{max-width:800px;margin:45px auto 0}.faq details{background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:12px;padding:18px 20px}.faq summary{font-weight:800;cursor:pointer}.faq p{color:var(--muted);margin-bottom:0}
-.lead{background:var(--green);color:#fff}.leadgrid{display:grid;grid-template-columns:1fr .9fr;gap:60px;align-items:center}.lead .intro{color:#d8dfda;margin:0}.lead ul{padding-left:20px;color:#d8dfda}.lead li{margin:7px 0}.form{background:#fff;border-radius:25px;padding:30px;color:var(--ink);box-shadow:0 20px 60px #0002}.form h3{margin-top:0;font-size:25px}.form label{display:block;font-size:14px;font-weight:700;margin:14px 0 5px}.form input,.form textarea,.form select{width:100%;padding:12px 13px;border:1px solid #ddd5ca;border-radius:10px;font:inherit;background:#fff}.form textarea{min-height:90px;resize:vertical}.form button{width:100%;border:0;margin-top:18px;padding:14px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer}.small{font-size:12px;color:#817b72;margin-top:12px}
+.hero-grid{display:grid;grid-template-columns:1fr .9fr;gap:70px;align-items:center}
+.eyebrow{font-size:16px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(44px,6vw,78px);line-height:1.08;letter-spacing:-.045em;margin:16px 0 22px}
+h1 em{font-style:normal;color:#8d6a40}
+.hero p{font-size:19px;color:var(--muted);max-width:610px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 24px;border-radius:999px;font-weight:800;border:1px solid var(--green);transition:.2s}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 12px 30px #26352f22}
+.btn.secondary{background:transparent}
+.btn:hover{transform:translateY(-2px)}
+
+.heroimg{position:relative}
+.heroimg img{width:80%;display:block;border-radius:28px;box-shadow:0 28px 65px #0002}
+.float{position:absolute;left:-24px;bottom:22px;background:#fffaf0;border:1px solid #e6d5ba;padding:17px 20px;border-radius:18px;box-shadow:0 12px 35px #0002}
+.float b,.float strong{font-size:30px;display:block;color:#6d51ad;line-height:1}
+
+.trust{background:var(--green);color:#fff}
+.trustgrid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.trustitem{padding:27px 12px;border-right:1px solid #ffffff22}
+.trustitem:last-child{border:0}
+.trustitem b{display:block;color:#e7cfaa;font-size:31px;line-height:1.15}
+.trustitem span{font-size:13px;color:#d6ddd8}
+
+section{padding:95px 0}
+.center{text-align:center}
+.title{font-size:clamp(32px,4.5vw,52px);line-height:1.2;letter-spacing:-.035em;margin:12px 0 18px}
+.intro{max-width:720px;margin:0 auto;color:var(--muted);font-size:17px}
+
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:45px}
+.painbox{padding:32px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+.painbox h3{margin:0 0 10px;font-size:23px}
+.painbox p{margin:0;color:var(--muted)}
+
+.story{background:var(--soft)}
+.storygrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+.storyphoto{position:relative}
+.storyphoto img{width:100%;display:block;border-radius:25px}
+.storybadge{margin-top:14px;background:#fffaf0;border:1px solid #e6d5ba;padding:14px 18px;border-radius:16px}
+.storybadge b{font-size:24px;display:block;color:#795b39;line-height:1.1}
+.storybadge span{font-size:14px;color:var(--muted)}
+.storytext p{color:var(--muted);font-size:17px}
+.quote{margin-top:25px;padding:22px 25px;border-left:4px solid var(--gold);background:#fff9ef;font-size:21px}
+
+.results{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:45px 0 35px}
+.result{padding:25px 15px;border:1px solid var(--line);background:#fff;border-radius:20px;text-align:center}
+.result b{display:block;font-size:38px;line-height:1.1;color:#7e603d}
+.result span{color:var(--muted);font-size:14px}
+.resultnote{background:var(--green);color:#fff;padding:35px;border-radius:25px}
+.resultnote p{margin:0;color:#d9e0dc}
+.resultnote strong{color:#e8d2ae}
+
+.process{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:45px}
+.step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+.stepnum{color:var(--gold);font-weight:900;letter-spacing:.12em}
+.step h3{font-size:23px;margin:8px 0}
+.step p{color:var(--muted)}
+
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:45px}
+.fitbox{padding:30px;border-radius:23px}
+.yes{background:#edf2ee}
+.no{background:#f3eee8}
+.fitbox h3{margin-top:0}
+.fitbox ul{padding-left:20px;color:var(--muted)}
+
+.faq{max-width:800px;margin:45px auto 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:12px;padding:18px 20px}
+.faq summary{font-weight:800;cursor:pointer}
+.faq p{color:var(--muted);margin-bottom:0}
+
+/* 成果分享：1 Row 3 Columns 照片區 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:45px}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 12px 30px #00000008;display:flex;flex-direction:column}
+.gphoto{aspect-ratio:4/3;background:#efe8dc;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8d7f6c;font-size:14px;font-weight:700}
+.gphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.gbody{padding:22px 24px}
+.gbody h3{margin:0 0 6px;font-size:20px}
+.gbody p{margin:0;color:var(--muted);font-size:15px}
+
+.lead{background:var(--green);color:#fff}
+.leadgrid{display:grid;grid-template-columns:1fr .9fr;gap:60px;align-items:center}
+.lead .intro{color:#d8dfda;margin:0}
+.lead ul{padding-left:20px;color:#d8dfda}
+.lead li{margin:7px 0}
+.form{background:#fff;border-radius:25px;padding:30px;color:var(--ink);box-shadow:0 20px 60px #0002}
+.form h3{margin-top:0;font-size:25px}
+.form label{display:block;font-size:14px;font-weight:700;margin:14px 0 5px}
+.form input,.form textarea,.form select{width:100%;padding:12px 13px;border:1px solid #ddd5ca;border-radius:10px;font:inherit;background:#fff}
+.form textarea{min-height:90px;resize:vertical}
+.form button{width:100%;border:0;margin-top:18px;padding:14px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.small{font-size:12px;color:#817b72;margin-top:12px}
+
 footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-size:14px}
 .mobilecta{display:none}
 
@@ -52,10 +131,11 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
  .hero-grid,.storygrid,.leadgrid,.pain,.fit{grid-template-columns:1fr;gap:35px}
  .heroimg{order:-1}.float{left:15px}
  .trustgrid{grid-template-columns:1fr 1fr}.trustitem:nth-child(2){border-right:0}.trustitem:nth-child(1),.trustitem:nth-child(2){border-bottom:1px solid #ffffff22}
- .results{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
+ .results{grid-template-columns:1fr 1fr}.steps,.gallery{grid-template-columns:1fr}
  .mobilecta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:10px 12px;background:#fffdf9ed;backdrop-filter:blur(12px);border-top:1px solid var(--line)}
  .mobilecta a{flex:1;text-align:center;padding:10px;border-radius:99px;background:var(--green);color:#fff;font-weight:800}
- .wrap{width:min(100% - 28px,1120px)}section{padding:72px 0}
+ .wrap{width:min(100% - 28px,1120px)}
+ section{padding:72px 0}
 }
 </style>
 </head>
@@ -72,6 +152,7 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
       <a href="#plan">健康計畫</a>
       <a href="#fit">適合對象</a>
       <a href="#faq">常見問題</a>
+      <a href="#share">成果分享</a>
       <a class="navcta" href="#contact">免費諮詢</a>
     </div>
   </div>
@@ -85,13 +166,8 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
     <p>以前的我，下午茶、雞排珍奶、宵夜樣樣來。腰圍超過90公分，健檢紅字越來越多。直到老婆的改變讓我看見：原來減脂，可以從「現在」開始。</p>
     <div class="buttons"><a class="btn primary" href="#contact">想了解我的方法 →</a><a class="btn secondary" href="#story">先看完整故事</a></div>
   </div>
-  <!-- 這裡放你原本第一張圖片的 base64 編碼 -->
-   <div class="heroimg">
-      <img
-        src="images/my01.jpg"
-        alt="49天減脂前後對比"
-        loading="eager"
-      >
+  <div class="heroimg">
+    <img src="images/my01.jpg" alt="49天減脂前後對比" loading="eager">
     <div class="float">
       <strong>−9 kg</strong>
       <small><span>49天體態的變化</span></small>
@@ -133,15 +209,9 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
 <!-- 分類 2：我的故事 -->
 <section id="story" class="story">
   <div class="wrap storygrid">
-
     <div class="storyphoto">
-      <img
-        src="images/yiyi01.jpeg"
-        alt="老婆的變化"
-        loading="eager"
-      >
-
-      <div class="storyphoto">
+      <img src="images/yiyi01.jpeg" alt="老婆的變化" loading="eager">
+      <div class="storybadge">
         <b>−8 kg</b>
         <span>3個月的體態變化</span>
       </div>
@@ -149,28 +219,23 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
 
     <div class="storytext">
       <div class="eyebrow">MY STORY</div>
-
       <h2 class="title">
         真正讓我下定決心的，<br>
         是看見身邊最親近的人改變了。
       </h2>
-
       <p>
         以前我也試過少吃、硬撐，但每次都撐不久就反彈。
         直到看見老婆透過正確的飲食與生活節奏調整，
         整個人不僅瘦下來，氣色和精神也完全不同。
       </p>
-
       <p>
         我才明白，減脂不是靠意志力挨餓，而是先了解自己的身體需要什麼，
         把每天吃進去的食物調整對了，身體自然會給你回饋。
       </p>
-
       <div class="quote">
         「不靠極端節食，不吃來路不明的產品，而是學會一套一輩子都帶得走的健康節奏。」
       </div>
     </div>
-
   </div>
 </section>
 
@@ -274,7 +339,53 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
   </div>
 </section>
 
-<!-- 分類 7：免費諮詢 -->
+<!-- 分類 7：成果分享（1 Row 3 Columns 照片區） -->
+<section id="share">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">SUCCESS STORIES</div>
+      <h2 class="title">成果分享</h2>
+      <p class="intro">每一份改變都來自日常飲食與生活節奏的累積，看看大家一起找回健康的真實紀錄。</p>
+    </div>
+
+    <div class="gallery">
+      <!-- 第 1 欄照片 -->
+      <div class="gcard">
+        <div class="gphoto">
+          <img src="images/share01.jpg" alt="成果分享 1" onerror="this.style.display='none';this.parentElement.textContent='請放入 images/share01.jpg';">
+        </div>
+        <div class="gbody">
+          <h3>成果分享 01</h3>
+          <p>在這裡填寫這張照片的故事、天數或體態變化說明。</p>
+        </div>
+      </div>
+
+      <!-- 第 2 欄照片 -->
+      <div class="gcard">
+        <div class="gphoto">
+          <img src="images/share02.jpg" alt="成果分享 2" onerror="this.style.display='none';this.parentElement.textContent='請放入 images/share02.jpg';">
+        </div>
+        <div class="gbody">
+          <h3>成果分享 02</h3>
+          <p>在這裡填寫這張照片的故事、天數或體態變化說明。</p>
+        </div>
+      </div>
+
+      <!-- 第 3 欄照片 -->
+      <div class="gcard">
+        <div class="gphoto">
+          <img src="images/share03.jpg" alt="成果分享 3" onerror="this.style.display='none';this.parentElement.textContent='請放入 images/share03.jpg';">
+        </div>
+        <div class="gbody">
+          <h3>成果分享 03</h3>
+          <p>在這裡填寫這張照片的故事、天數或體態變化說明。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 分類 8：免費諮詢 -->
 <section id="contact" class="lead">
   <div class="wrap leadgrid">
     <div>
