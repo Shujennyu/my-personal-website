@@ -105,17 +105,35 @@ section{padding:95px 0}
 .gbody h3{margin:0 0 6px;font-size:20px}
 .gbody p{margin:0;color:var(--muted);font-size:15px}
 
+/* 諮詢與聯絡區塊 */
 .lead{background:var(--green);color:#fff}
-.leadgrid{display:grid;grid-template-columns:1fr .9fr;gap:60px;align-items:center}
+.leadgrid{display:grid;grid-template-columns:1fr .95fr;gap:60px;align-items:start}
 .lead .intro{color:#d8dfda;margin:0}
 .lead ul{padding-left:20px;color:#d8dfda}
 .lead li{margin:7px 0}
+
+.direct-box{margin-top:28px;padding:22px 24px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff26}
+.direct-box h3{margin:0 0 8px;font-size:18px;color:#e8d2ae}
+.direct-box p{margin:0 0 14px;font-size:14px;color:#d8dfda}
+.social-links{display:flex;flex-wrap:wrap;gap:12px}
+.social-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s}
+.social-btn.line{background:#06c755;color:#fff}
+.social-btn.fb{background:#1877f2;color:#fff}
+.social-btn:hover{transform:translateY(-2px)}
+
 .form{background:#fff;border-radius:25px;padding:30px;color:var(--ink);box-shadow:0 20px 60px #0002}
-.form h3{margin-top:0;font-size:25px}
+.form h3{margin-top:0;font-size:25px;margin-bottom:6px}
+.form-sub{margin:0 0 10px;font-size:14px;color:var(--muted)}
 .form label{display:block;font-size:14px;font-weight:700;margin:14px 0 5px}
 .form input,.form textarea,.form select{width:100%;padding:12px 13px;border:1px solid #ddd5ca;border-radius:10px;font:inherit;background:#fff}
 .form textarea{min-height:90px;resize:vertical}
-.form button{width:100%;border:0;margin-top:18px;padding:14px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.form button[type="submit"]{width:100%;border:0;margin-top:18px;padding:14px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:.2s}
+.form button[type="submit"]:hover{opacity:.92}
+.form button[type="submit"]:disabled{opacity:.6;cursor:not-allowed}
+
+.form-status{margin-top:14px;padding:16px;border-radius:14px;background:#edf2ee;border:1px solid #c9dcd0;color:#1f322a;font-size:14px;display:none}
+.form-status.error{background:#fdf0ed;border-color:#ecc5bc;color:#7d2719}
+.form-status .after-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .small{font-size:12px;color:#817b72;margin-top:12px}
 
 footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-size:14px}
@@ -349,7 +367,6 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
     </div>
 
     <div class="gallery">
-      <!-- 第 1 欄照片 -->
       <div class="gcard">
         <div class="gphoto">
           <img src="images/share01.jpg" alt="成果分享 1" onerror="this.style.display='none';this.parentElement.textContent='請放入 images/share01.jpg';">
@@ -360,7 +377,6 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
         </div>
       </div>
 
-      <!-- 第 2 欄照片 -->
       <div class="gcard">
         <div class="gphoto">
           <img src="images/share02.jpg" alt="成果分享 2" onerror="this.style.display='none';this.parentElement.textContent='請放入 images/share02.jpg';">
@@ -371,7 +387,6 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
         </div>
       </div>
 
-      <!-- 第 3 欄照片 -->
       <div class="gcard">
         <div class="gphoto">
           <img src="images/share03.jpg" alt="成果分享 3" onerror="this.style.display='none';this.parentElement.textContent='請放入 images/share03.jpg';">
@@ -385,35 +400,71 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
   </div>
 </section>
 
-<!-- 分類 8：免費諮詢 -->
+<!-- 分類 8：免費諮詢（方法一表單收件 + 方法二 LINE + Facebook 聯絡方式） -->
 <section id="contact" class="lead">
   <div class="wrap leadgrid">
     <div>
       <div class="eyebrow">FREE CONSULTATION</div>
       <h2 class="title">如果你也準備好了，<br>我們先從一對一聊聊開始。</h2>
-      <p class="intro">不用有壓力，填寫右方表單，我會根據你的現況與目標，跟你分享我實際走過的經驗與建議方向。</p>
+      <p class="intro">不用有壓力，你可以先填寫右方表單留下聯絡方式，或直接透過 LINE、Facebook 與我聯繫。</p>
       <ul>
         <li>免費 1 對 1 飲食與體態現況分析</li>
         <li>針對你的作息提供可執行的調整建議</li>
         <li>無強迫推銷，確認適合再決定是否開始</li>
       </ul>
+
+      <!-- 直接聯繫入口：LINE & Facebook -->
+      <div class="direct-box">
+        <h3>習慣用通訊軟體直接聊？</h3>
+        <p>待補：請在下方填入你的 LINE 連結與 Facebook 個人檔案／粉專連結。</p>
+        <div class="social-links">
+          <!-- 待補：將 href 替換為你的 LINE 加好友或官方帳號連結，例如 https://line.me/ti/p/xxxxx -->
+          <a class="social-btn line" href="YOUR_LINE_URL" target="_blank" rel="noopener noreferrer">
+            LINE 立即聯繫（待補 ID / 連結）
+          </a>
+          <!-- 待補：將 href 替換為你的 Facebook 連結，例如 https://www.facebook.com/你的帳號 -->
+          <a class="social-btn fb" href="YOUR_FB_URL" target="_blank" rel="noopener noreferrer">
+            Facebook 聯繫我（待補連結）
+          </a>
+        </div>
+      </div>
     </div>
-    <form class="form" onsubmit="event.preventDefault();alert('感謝你的填寫！我會盡快與你聯繫。');">
+
+    <!-- 預約表單：支援接 Formspree / Google Apps Script 端點 -->
+    <form class="form" id="consultForm">
       <h3>預約免費健康諮詢</h3>
-      <label>你的稱呼</label>
-      <input type="text" placeholder="例如：王先生 / 小美" required>
-      <label>LINE ID 或聯絡電話</label>
-      <input type="text" placeholder="方便聯繫到你的方式" required>
-      <label>目前最想改善的目標</label>
-      <select>
-        <option>想減掉體脂肪、縮小腰圍</option>
-        <option>健檢有紅字，想改善健康數值</option>
-        <option>試過很多方法復胖，想找健康不反彈的方式</option>
-        <option>其他健康體態目標</option>
+      <p class="form-sub">送出後資料會傳送給我（待補：表單接收端點），你也可以順手加 LINE 或 FB 跟我說一聲。</p>
+
+      <label for="nickname">你的稱呼</label>
+      <input id="nickname" name="nickname" type="text" placeholder="例如：王先生 / 小美" required>
+
+      <label for="contactInfo">LINE ID 或聯絡電話</label>
+      <input id="contactInfo" name="contact" type="text" placeholder="方便聯繫到你的方式" required>
+
+      <label for="goalSelect">目前最想改善的目標</label>
+      <select id="goalSelect" name="goal">
+        <option value="想減掉體脂肪、縮小腰圍">想減掉體脂肪、縮小腰圍</option>
+        <option value="健檢有紅字，想改善健康數值">健檢有紅字，想改善健康數值</option>
+        <option value="試過很多方法復胖，想找健康不反彈的方式">試過很多方法復胖，想找健康不反彈的方式</option>
+        <option value="其他健康體態目標">其他健康體態目標</option>
       </select>
-      <label>想補充告訴我的事（選填）</label>
-      <textarea placeholder="例如：目前體重、平時作息或飲食困擾..."></textarea>
-      <button type="submit">送出預約，了解我的方法 →</button>
+
+      <label for="noteInput">想補充告訴我的事（選填）</label>
+      <textarea id="noteInput" name="note" placeholder="例如：目前體重、平時作息或飲食困擾..."></textarea>
+
+      <button type="submit" id="submitBtn">送出預約，了解我的方法 →</button>
+
+      <!-- 送出後狀態與快速引導區 -->
+      <div class="form-status" id="formStatus" role="status" aria-live="polite">
+        <div id="formStatusText"></div>
+        <div class="after-actions">
+          <!-- 待補：與上方相同的 LINE 連結 -->
+          <a class="social-btn line" href="YOUR_LINE_URL" target="_blank" rel="noopener noreferrer">前往 LINE 聯繫</a>
+          <!-- 待補：與上方相同的 Facebook 連結 -->
+          <a class="social-btn fb" href="YOUR_FB_URL" target="_blank" rel="noopener noreferrer">前往 Facebook</a>
+        </div>
+      </div>
+
       <div class="small">你的資料僅用於本次健康諮詢聯繫，絕不外流。</div>
     </form>
   </div>
@@ -424,6 +475,71 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
 </footer>
 
 <div class="mobilecta"><a href="#contact">立即預約免費諮詢 →</a></div>
+
+<script>
+// 待補：填入你的 Formspree 網址（例如 https://formspree.io/f/xxxxxxx）或 Google Apps Script 網頁應用程式網址
+const FORM_ENDPOINT = "YOUR_FORM_ENDPOINT";
+
+const form = document.getElementById("consultForm");
+const submitBtn = document.getElementById("submitBtn");
+const statusBox = document.getElementById("formStatus");
+const statusText = document.getElementById("formStatusText");
+
+form.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  statusBox.style.display = "none";
+  statusBox.classList.remove("error");
+
+  const payload = {
+    nickname: form.nickname.value.trim(),
+    contact: form.contact.value.trim(),
+    goal: form.goal.value,
+    note: form.note.value.trim(),
+    submittedAt: new Date().toLocaleString("zh-TW")
+  };
+
+  // 尚未填入表單接收網址時，先顯示預覽／待設定提示，不阻擋畫面測試
+  if (!FORM_ENDPOINT || FORM_ENDPOINT.startsWith("YOUR_")) {
+    statusBox.style.display = "block";
+    statusText.innerHTML =
+      "<strong>表單已收到填寫（目前尚未設定收件端點）：</strong><br>" +
+      "請在程式碼的 <code>FORM_ENDPOINT</code> 填入你的表單接收網址，即可把預約資料寄到信箱或寫入 Google 試算表。你也可以直接點下方按鈕加 LINE 或 Facebook 聯繫我。";
+    return;
+  }
+
+  submitBtn.disabled = true;
+  const originalBtnText = submitBtn.textContent;
+  submitBtn.textContent = "傳送中...";
+
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      throw new Error("Request failed");
+    }
+
+    form.reset();
+    statusBox.style.display = "block";
+    statusText.innerHTML =
+      "<strong>感謝你的預約！</strong>我已收到你的資訊，會盡快與你聯繫；若想更快聊，也可以直接點下方按鈕加我 LINE 或 Facebook。";
+  } catch (err) {
+    statusBox.style.display = "block";
+    statusBox.classList.add("error");
+    statusText.innerHTML =
+      "<strong>送出時發生一點問題</strong>，請稍後再試，或直接點下方按鈕透過 LINE / Facebook 聯繫我。";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalBtnText;
+  }
+});
+</script>
 
 </body>
 </html>
