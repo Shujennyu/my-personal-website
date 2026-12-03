@@ -82,6 +82,40 @@ section{padding:95px 0}
 .resultnote p{margin:0;color:#d9e0dc}
 .resultnote strong{color:#e8d2ae}
 
+/* 分類 3：真實成果（附圖風格版面） */
+.cnfcd-lead{display:grid;grid-template-columns:.92fr 1.08fr;gap:42px;align-items:center;margin-top:46px}
+.award-box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 16px 40px #00000008}
+.award-frame{aspect-ratio:4/3;border-radius:16px;background:#efe8dc;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#7d7160;font-weight:700;font-size:14px;text-align:center;padding:16px}
+.award-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.award-caption{margin-top:10px;font-size:12px;color:#8a8378;text-align:center}
+
+.cnfcd-info .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;color:#8d6a40;margin-bottom:8px}
+.cnfcd-info h3{font-size:clamp(26px,3.2vw,36px);line-height:1.22;margin:0 0 14px;letter-spacing:-.02em}
+.cnfcd-info p{margin:0 0 14px;color:var(--muted);font-size:15px}
+
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi-item{padding-right:10px;border-right:1px solid var(--line)}
+.kpi-item:last-child{border-right:0;padding-right:0}
+.kpi-item b{display:block;font-size:26px;line-height:1.15;color:var(--ink);font-weight:800}
+.kpi-item span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+.video-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;transition:.2s}
+.video-bar:hover{border-color:var(--gold);transform:translateY(-2px)}
+.video-left{display:flex;align-items:center;gap:12px}
+.play-dot{width:34px;height:34px;border-radius:50%;background:#f6ede0;color:#9a6b38;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.video-title{font-size:14px;font-weight:800;color:var(--ink);line-height:1.3}
+.video-sub{font-size:12px;color:var(--muted)}
+.video-arrow{font-size:16px;color:#68645d;font-weight:700}
+
+.pillar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:34px}
+.pillar-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 30px #00000006;display:flex;flex-direction:column}
+.pillar-media{aspect-ratio:16/9;background:#26352f;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#e7d7be;font-size:14px;font-weight:700;padding:16px;text-align:center}
+.pillar-media img{width:100%;height:100%;object-fit:cover;display:block}
+.pillar-body{padding:22px 24px 26px}
+.pillar-num{font-size:12px;font-weight:800;color:#8d6a40;letter-spacing:.08em;margin-bottom:6px}
+.pillar-body h4{margin:0 0 10px;font-size:20px;line-height:1.35}
+.pillar-body p{margin:0;color:var(--muted);font-size:14px}
+ 
 .process{background:var(--soft)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:45px 0 35px}
 .step{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
@@ -159,6 +193,11 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
  .mobilecta a{flex:1;text-align:center;padding:10px;border-radius:99px;background:var(--green);color:#fff;font-weight:800}
  .wrap{width:min(100% - 28px,1120px)}
  section{padding:72px 0}
+
+ .cnfcd-lead,.pillar-grid{grid-template-columns:1fr;gap:24px}
+  .kpi-row{grid-template-columns:1fr;gap:12px}
+  .kpi-item{border-right:0;border-bottom:1px solid var(--line);padding-bottom:10px;padding-right:0}
+  .kpi-item:last-child{border-bottom:0;padding-bottom:0}
 }
 </style>
 </head>
@@ -273,22 +312,109 @@ footer{padding:45px 0;background:#1c2521;color:#ccd4cf;text-align:center;font-si
   </div>
 </section>
 
-<!-- 分類 3：真實成果 -->
+<!-- 分類 3：真實成果（CNFCD 數據與原理版面） -->
 <section id="results">
   <div class="wrap">
     <div class="center">
       <div class="eyebrow">THE CNFCD APPROACH</div>
-      <h2 class="title">全面營養彈性熱量飲食模式</h2>
-      <p class="intro">觀察真實世界結果的客觀報告，<br>真正能走得長遠的，是誠實，是把自己做得更專業。</p>
+      <h2 class="title">健康，需要一套走得長遠的方法。</h2>
+      <p class="intro">以真實生活為場景，建立可持續的健康習慣與支持系統。</p>
     </div>
-    <div class="results">
-      <div class="result"><b>−9.0 kg</b><span>總體重下降</span></div>
-      <div class="result"><b>−7.0 kg</b><span>純體脂肪減少</span></div>
-      <div class="result"><b>−14 cm</b><span>腰圍 91 → 77 cm</span></div>
-      <div class="result"><b>49 天</b><span>無挨餓自然調整</span></div>
+
+    <!-- 上方雙欄：左側獎狀/數據圖 + 右側研究數據與影片連結 -->
+    <div class="cnfcd-lead">
+      <div class="award-box">
+        <div class="award-frame">
+          <!-- 待補：放上獎狀或研究圖檔，例如 images/award01.jpg -->
+          <img
+            src="images/award01.jpg"
+            alt="CNFCD 論文收錄國際期刊獎狀"
+            onerror="this.style.display='none';this.parentElement.innerHTML='IMAGE PLACEHOLDER<br>獎狀.jpg（待放上 images/award01.jpg）';"
+          >
+        </div>
+        <div class="award-caption">點擊後可替換為原始獎狀檔案（images/award01.jpg）</div>
+      </div>
+
+      <div class="cnfcd-info">
+        <div class="kicker">CNFCD 論文收錄國際期刊</div>
+        <h3>從真實世界的數據，<br>看見健康的可能。</h3>
+        <p>
+          由研究主持人怡懋博士（Dr. Yi-Maun Subeq）主導的 CNFCD 系統化研究，正式被 SCI / SCIE 雙指標學術期刊《Enterprise Information Systems》收錄並發表。
+        </p>
+        <p>
+          研究數據來自 18,539 位使用 CNFCD 系統超過 60 天的真實使用者，採用大規模真實世界回溯性研究方法。
+        </p>
+
+        <div class="kpi-row">
+          <div class="kpi-item">
+            <b>60</b>
+            <span>平均天數</span>
+          </div>
+          <div class="kpi-item">
+            <b>11.60</b>
+            <span>公斤體重減少</span>
+          </div>
+          <div class="kpi-item">
+            <b>6.79%</b>
+            <span>平均體脂下降</span>
+          </div>
+        </div>
+
+        <p>
+          研究指出，系統涵蓋全面營養、正向心理、彈性飲食設計、即時數位回饋與專業顧問陪伴等五大元素的協同運作。
+        </p>
+
+        <!-- 待補：將 YOUR_REEL_URL 換成你的 Facebook Reel 或 YouTube 影片網址 -->
+        <a class="video-bar" href="YOUR_REEL_URL" target="_blank" rel="noopener noreferrer">
+          <div class="video-left">
+            <div class="play-dot">▶</div>
+            <div>
+              <div class="video-title">觀看研究訪談影片</div>
+              <div class="video-sub">Facebook Reel · 開啟新視窗</div>
+            </div>
+          </div>
+          <div class="video-arrow">↗</div>
+        </a>
+      </div>
     </div>
-    <div class="resultnote">
-      <p><strong>特別提醒：</strong>每個人的體質、作息與基礎代謝不同，減脂速度也會有所差異。重點不是跟別人比快，而是<strong>減對地方（減脂肪而非肌肉）</strong>，並且能長期維持不復胖。</p>
+
+    <!-- 下方雙欄：01 專訪重點 與 02 TCA 能量循環 -->
+    <div class="pillar-grid">
+      <article class="pillar-card">
+        <div class="pillar-media">
+          <!-- 待補：放上 CNFCD 原理圖，例如 images/cnfcd-principle.jpg -->
+          <img
+            src="images/cnfcd-principle.jpg"
+            alt="CNFCD 原理圖"
+            onerror="this.style.display='none';this.parentElement.innerHTML='IMAGE PLACEHOLDER<br>CNFCD 原理圖（待放上 images/cnfcd-principle.jpg）';"
+          >
+        </div>
+        <div class="pillar-body">
+          <div class="pillar-num">01</div>
+          <h4>CNFCD：健康不是單一行為可以達成的</h4>
+          <p>
+            Yvonne 博士在專訪時說：「沒有一個單一的方法或產品，能把人帶回真正的健康。」健康，是每天上秤、做正確選擇與理解身體的反饋累積。
+          </p>
+        </div>
+      </article>
+
+      <article class="pillar-card">
+        <div class="pillar-media">
+          <!-- 待補：放上 TCA 循環圖，例如 images/tca-cycle.jpg -->
+          <img
+            src="images/tca-cycle.jpg"
+            alt="TCA 能量循環（檸檬酸循環）"
+            onerror="this.style.display='none';this.parentElement.innerHTML='IMAGE PLACEHOLDER<br>TCA 循環圖（待放上 images/tca-cycle.jpg）';"
+          >
+        </div>
+        <div class="pillar-body">
+          <div class="pillar-num">02</div>
+          <h4>TCA 能量循環（檸檬酸循環）是什麼？</h4>
+          <p>
+            TCA 能量循環是細胞內核心的能量代謝路徑之一，將食物中的營養轉換為身體可使用的能量（ATP），幫助代謝節奏更順暢。
+          </p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
