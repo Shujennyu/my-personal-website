@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>選擇清單填寫｜MY HEALTH JOURNEY</title>
+<style>
+:root{--bg:#faf8f4;--paper:#fff;--ink:#242421;--muted:#68645d;--green:#26352f;--gold:#b58b55;--line:#e9e1d5;--soft:#f2ece3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(760px,calc(100% - 32px));margin:48px auto 72px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.08em;font-size:14px;color:var(--green)}
+.back-link{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+.back-link:hover{border-color:var(--green);color:var(--green)}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:34px 32px;box-shadow:0 18px 48px #00000008}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+h1{margin:8px 0 10px;font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spacing:-.025em}
+.desc{margin:0 0 26px;color:var(--muted);font-size:15px}
+
+.field{margin-bottom:20px}
+.field label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:8px;color:var(--ink)}
+.tag-req{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef3ef;color:var(--green)}
+.tag-opt{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+
+.field input[type="text"],
+.field select,
+.field textarea{
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #ddd4c7;
+  border-radius:12px;
+  font:inherit;
+  font-size:15px;
+  background:#fff;
+  color:var(--ink);
+  transition:.15s
+}
+.field input[type="text"]:focus,
+.field select:focus,
+.field textarea:focus{
+  outline:none;
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #26352f14
+}
+.field textarea{min-height:105px;resize:vertical}
+
+.submit-btn{
+  width:100%;
+  margin-top:10px;
+  padding:15px 22px;
+  border:0;
+  border-radius:999px;
+  background:var(--green);
+  color:#fff;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s
+}
+.submit-btn:hover{transform:translateY(-1px);opacity:.95}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.status-box{
+  display:none;
+  margin-top:18px;
+  padding:16px 18px;
+  border-radius:14px;
+  background:#edf2ee;
+  border:1px solid #c8dcd0;
+  color:#1f322a;
+  font-size:14px
+}
+.status-box.error{
+  background:#fdf0ed;
+  border-color:#ecc5bc;
+  color:#7d2719
+}
+
+@media(max-width:600px){
+  .wrap{margin:28px auto 56px}
+  .card{padding:24px 20px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <a href="index.html" class="brand">MY HEALTH JOURNEY</a>
+    <a href="index.html" class="back-link">← 返回首頁</a>
+  </div>
+
+  <main class="card">
+    <div class="eyebrow">SELECTION CHECKLIST</div>
+    <h1>選擇清單填寫</h1>
+    <p class="desc">請填寫以下資訊並勾選或選擇您的項目，送出後資料將自動記錄至表單系統。</p>
+
+    <form id="checklistForm">
+      <!-- 1. 稱呼（需填） -->
+      <div class="field">
+        <label for="nickname">
+          <span>稱呼</span>
+          <span class="tag-req">需填</span>
+        </label>
+        <input id="nickname" name="nickname" type="text" placeholder="請輸入您的稱呼" required>
+      </div>
+
+      <!-- 2. 項目一（需填） -->
+      <div class="field">
+        <label for="item1">
+          <span>項目一</span>
+          <span class="tag-req">需填</span>
+        </label>
+        <select id="item1" name="item1" required>
+          <option value="" disabled selected>請選擇項目一</option>
+          <option value="選項 A">選項 A（可自行修改）</option>
+          <option value="選項 B">選項 B（可自行修改）</option>
+          <option value="選項 C">選項 C（可自行修改）</option>
+        </select>
+      </div>
+
+      <!-- 3. 項目二（需填） -->
+      <div class="field">
+        <label for="item2">
+          <span>項目二</span>
+          <span class="tag-req">需填</span>
+        </label>
+        <select id="item2" name="item2" required>
+          <option value="" disabled selected>請選擇項目二</option>
+          <option value="選項 A">選項 A（可自行修改）</option>
+          <option value="選項 B">選項 B（可自行修改）</option>
+          <option value="選項 C">選項 C（可自行修改）</option>
+        </select>
+      </div>
+
+      <!-- 4. 項目三（需填） -->
+      <div class="field">
+        <label for="item3">
+          <span>項目三</span>
+          <span class="tag-req">需填</span>
+        </label>
+        <select id="item3" name="item3" required>
+          <option value="" disabled selected>請選擇項目三</option>
+          <option value="選項 A">選項 A（可自行修改）</option>
+          <option value="選項 B">選項 B（可自行修改）</option>
+          <option value="選項 C">選項 C（可自行修改）</option>
+        </select>
+      </div>
+
+      <!-- 5. 其他（選填） -->
+      <div class="field">
+        <label for="other">
+          <span>其他</span>
+          <span class="tag-opt">選填</span>
+        </label>
+        <textarea id="other" name="other" placeholder="如有其他補充或想告訴我的內容，可填寫於此（選填）"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">送出清單 →</button>
+
+      <div class="status-box" id="statusBox" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+</div>
+
+<script>
+// 已帶入你原本使用的 Google Apps Script 網址
+const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBvw5KZKHFAcegCmQy3B8qLZDTg5w7SGmsLV2Q_vZiFgRMpqtFZoe5KWMeROkdHqL6Eg/exec";
+
+const checklistForm = document.getElementById("checklistForm");
+const submitBtn = document.getElementById("submitBtn");
+const statusBox = document.getElementById("statusBox");
+
+checklistForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+  statusBox.style.display = "none";
+  statusBox.classList.remove("error");
+
+  const payload = {
+    formType: "checklist",
+    nickname: checklistForm.nickname.value.trim(),
+    item1: checklistForm.item1.value,
+    item2: checklistForm.item2.value,
+    item3: checklistForm.item3.value,
+    other: checklistForm.other.value.trim(),
+    submittedAt: new Date().toLocaleString("zh-TW")
+  };
+
+  submitBtn.disabled = true;
+  const originalText = submitBtn.textContent;
+  submitBtn.textContent = "傳送中...";
+
+  try {
+    await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    checklistForm.reset();
+    statusBox.style.display = "block";
+    statusBox.innerHTML = "<strong>已成功送出！</strong>您的選擇清單已記錄至試算表。";
+  } catch (err) {
+    statusBox.style.display = "block";
+    statusBox.classList.add("error");
+    statusBox.innerHTML = "<strong>送出時發生問題</strong>，請稍後再試一次。";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+});
+</script>
+
+</body>
+</html>
