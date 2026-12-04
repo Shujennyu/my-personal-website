@@ -25,6 +25,7 @@ h1{margin:8px 0 10px;font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spaci
 .field label{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;margin-bottom:8px;color:var(--ink)}
 .tag-req{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef3ef;color:var(--green)}
 .tag-opt{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.hint{font-size:12px;color:#8a8378;margin-top:5px}
 
 .field input[type="text"],
 .field select,
@@ -97,7 +98,7 @@ h1{margin:8px 0 10px;font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spaci
   <main class="card">
     <div class="eyebrow">SELECTION CHECKLIST</div>
     <h1>選擇清單填寫</h1>
-    <p class="desc">請填寫以下資訊並勾選或選擇您的項目，送出後資料將自動記錄至表單系統。</p>
+    <p class="desc">請依序選擇您的項目（前一個欄位已選的項目，後續欄位將自動排除），送出後資料會自動記錄至試算表。</p>
 
     <form id="checklistForm">
       <!-- 1. 稱呼（需填） -->
@@ -115,12 +116,7 @@ h1{margin:8px 0 10px;font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spaci
           <span>項目一</span>
           <span class="tag-req">需填</span>
         </label>
-        <select id="item1" name="item1" required>
-          <option value="" disabled selected>請選擇項目一</option>
-          <option value="選項 A">選項 A（可自行修改）</option>
-          <option value="選項 B">選項 B（可自行修改）</option>
-          <option value="選項 C">選項 C（可自行修改）</option>
-        </select>
+        <select id="item1" name="item1" required></select>
       </div>
 
       <!-- 3. 項目二（需填） -->
@@ -129,12 +125,8 @@ h1{margin:8px 0 10px;font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spaci
           <span>項目二</span>
           <span class="tag-req">需填</span>
         </label>
-        <select id="item2" name="item2" required>
-          <option value="" disabled selected>請選擇項目二</option>
-          <option value="選項 A">選項 A（可自行修改）</option>
-          <option value="選項 B">選項 B（可自行修改）</option>
-          <option value="選項 C">選項 C（可自行修改）</option>
-        </select>
+        <select id="item2" name="item2" required></select>
+        <div class="hint">會自動排除「項目一」已選擇的內容</div>
       </div>
 
       <!-- 4. 項目三（需填） -->
@@ -143,12 +135,8 @@ h1{margin:8px 0 10px;font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spaci
           <span>項目三</span>
           <span class="tag-req">需填</span>
         </label>
-        <select id="item3" name="item3" required>
-          <option value="" disabled selected>請選擇項目三</option>
-          <option value="選項 A">選項 A（可自行修改）</option>
-          <option value="選項 B">選項 B（可自行修改）</option>
-          <option value="選項 C">選項 C（可自行修改）</option>
-        </select>
+        <select id="item3" name="item3" required></select>
+        <div class="hint">會自動排除「項目一」與「項目二」已選擇的內容</div>
       </div>
 
       <!-- 5. 其他（選填） -->
@@ -168,12 +156,75 @@ h1{margin:8px 0 10px;font-size:clamp(28px,4vw,38px);line-height:1.2;letter-spaci
 </div>
 
 <script>
-// 已帶入你原本使用的 Google Apps Script 網址
+// Google Apps Script 接收網址
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBvw5KZKHFAcegCmQy3B8qLZDTg5w7SGmsLV2Q_vZiFgRMpqtFZoe5KWMeROkdHqL6Eg/exec";
+
+// 【統一選項清單】日後只要改這裡的選項名稱，三個下拉選單會自動同步更新
+const OPTIONS = [
+  "選項 A",
+  "選項 B",
+  "選項 C"
+];
 
 const checklistForm = document.getElementById("checklistForm");
 const submitBtn = document.getElementById("submitBtn");
 const statusBox = document.getElementById("statusBox");
+
+const select1 = document.getElementById("item1");
+const select2 = document.getElementById("item2");
+const select3 = document.getElementById("item3");
+
+// 依照排除清單重新產生下拉選單內容
+function renderSelectOptions(selectEl, placeholderText, excludedValues) {
+  const currentValue = selectEl.value;
+  selectEl.innerHTML = "";
+
+  // 預設提示選項
+  const defaultOpt = document.createElement("option");
+  defaultOpt.value = "";
+  defaultOpt.textContent = placeholderText;
+  defaultOpt.disabled = true;
+  defaultOpt.selected = true;
+  selectEl.appendChild(defaultOpt);
+
+  // 只加入「尚未被前面欄位選走」的選項
+  const availableOptions = OPTIONS.filter(opt => !excludedValues.includes(opt));
+
+  availableOptions.forEach(opt => {
+    const optionEl = document.createElement("option");
+    optionEl.value = opt;
+    optionEl.textContent = opt;
+    if (opt === currentValue) {
+      optionEl.selected = true;
+      defaultOpt.selected = false;
+    }
+    selectEl.appendChild(optionEl);
+  });
+}
+
+// 同步更新三個選單的連動狀態
+function syncDropdowns() {
+  // 1. 項目一：可選全部
+  renderSelectOptions(select1, "請選擇項目一", []);
+
+  // 2. 項目二：排除項目一已選的值
+  const excludedFor2 = select1.value ? [select1.value] : [];
+  renderSelectOptions(select2, "請選擇項目二", excludedFor2);
+
+  // 3. 項目三：排除項目一與項目二已選的值
+  const excludedFor3 = [];
+  if (select1.value) excludedFor3.push(select1.value);
+  if (select2.value) excludedFor3.push(select2.value);
+  renderSelectOptions(select3, "請選擇項目三", excludedFor3);
+}
+
+// 監聽任一選單變動，立即重算後續選單
+select1.addEventListener("change", syncDropdowns);
+select2.addEventListener("change", syncDropdowns);
+select3.addEventListener("change", syncDropdowns);
+
+// 頁面載入時先初始化一次選項
+syncDropdowns();
 
 checklistForm.addEventListener("submit", async function (e) {
   e.preventDefault();
@@ -183,9 +234,9 @@ checklistForm.addEventListener("submit", async function (e) {
   const payload = {
     formType: "checklist",
     nickname: checklistForm.nickname.value.trim(),
-    item1: checklistForm.item1.value,
-    item2: checklistForm.item2.value,
-    item3: checklistForm.item3.value,
+    item1: select1.value,
+    item2: select2.value,
+    item3: select3.value,
     other: checklistForm.other.value.trim(),
     submittedAt: new Date().toLocaleString("zh-TW")
   };
@@ -205,12 +256,13 @@ checklistForm.addEventListener("submit", async function (e) {
     });
 
     checklistForm.reset();
+    syncDropdowns(); // 送出重設後，重新恢復三個選單的完整可選狀態
     statusBox.style.display = "block";
     statusBox.innerHTML = "<strong>已成功送出！</strong>您的選擇清單已記錄至試算表。";
   } catch (err) {
     statusBox.style.display = "block";
     statusBox.classList.add("error");
-    statusBox.innerHTML = "<strong>送出時發生問題</strong>，請稍後再試一次。";
+    statusText.innerHTML = "<strong>送出時發生問題</strong>，請稍後再試一次。";
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = originalText;
